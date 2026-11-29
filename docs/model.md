@@ -110,7 +110,8 @@ What it shows:
 - **The model beats the baseline in every fold** (0.24–0.44 against 0.18): the signal is real.
 - **One 75-ride split is not enough to judge a model**: fold scores range from 0.24 to 0.44. The old floor (0.30 on
   the frozen split) passed on 4 folds out of 5 on CPU and 3 out of 5 on GPU, which is why the gate now uses the CV mean.
-- **Reckless recall is 0.5, not 1.** The single Reckless ride of the frozen test split was one of the easy ones.
+- **Reckless recall is 0.5 (3 of 6).** The frozen test split cannot measure it: it holds one Reckless ride, which the
+  served v1 misses (recall 0 in `reports/eval.json`).
 - **Class weighting buys recall on rare classes with false alarms:** 116 Safe rides out of 416 are predicted as
   another class, and 8 of the 11 rides predicted Reckless are not Reckless (precision 0.27).
 - **Early stopping is noisy too:** the best epoch ranges from 1 to 17, because the validation part holds about one
